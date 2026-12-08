@@ -1,0 +1,115 @@
+{
+ "architecture": "timm efficientnet_b0",
+ "classes": [
+  "Apple Scab Leaf",
+  "Apple leaf",
+  "Apple rust leaf",
+  "Bell_pepper leaf",
+  "Bell_pepper leaf spot",
+  "Blueberry leaf",
+  "Cherry leaf",
+  "Corn Gray leaf spot",
+  "Corn leaf blight",
+  "Corn rust leaf",
+  "Peach leaf",
+  "Potato leaf early blight",
+  "Potato leaf late blight",
+  "Raspberry leaf",
+  "Soyabean leaf",
+  "Squash Powdery mildew leaf",
+  "Strawberry leaf",
+  "Tomato Early blight leaf",
+  "Tomato Septoria leaf spot",
+  "Tomato leaf",
+  "Tomato leaf bacterial spot",
+  "Tomato leaf late blight",
+  "Tomato leaf mosaic virus",
+  "Tomato leaf yellow virus",
+  "Tomato mold leaf",
+  "Tomato two spotted spider mites leaf",
+  "grape leaf",
+  "grape leaf black rot"
+ ],
+ "healthy_classes": [
+  "Apple leaf",
+  "Bell_pepper leaf",
+  "Blueberry leaf",
+  "Cherry leaf",
+  "Peach leaf",
+  "Raspberry leaf",
+  "Soyabean leaf",
+  "Strawberry leaf",
+  "Tomato leaf",
+  "grape leaf"
+ ],
+ "input": "RGB, resize 288, centre crop 256, ImageNet mean/std",
+ "ensemble": "average the softmax of the 3 seeds",
+ "advice_thresholds": {
+  "70%": 0.09246382117271423,
+  "80%": 0.32040247321128845,
+  "90%": 0.597317636013031
+ },
+ "test_clean_photos": 220,
+ "test_photos_removed_as_duplicates": 16,
+ "per_seed_test_accuracy": [
+  0.6681818181818182,
+  0.6727272727272727,
+  0.6590909090909091
+ ],
+ "results": {
+  "model": "EfficientNet-B0, 3-seed mean",
+  "n_test": 220,
+  "acc_ci": [
+   0.6271590909090909,
+   0.7454545454545455
+  ],
+  "selective": {
+   "100%": {
+    "n": 220,
+    "disease_acc": 0.6863636363636364,
+    "crop_acc": 0.8545454545454545,
+    "health_acc": 0.9272727272727272,
+    "missed_disease": 0.022556390977443608
+   },
+   "80%": {
+    "n": 176,
+    "disease_acc": 0.7840909090909091,
+    "crop_acc": 0.9204545454545454,
+    "health_acc": 0.9488636363636364,
+    "missed_disease": 0.019230769230769232
+   },
+   "60%": {
+    "n": 132,
+    "disease_acc": 0.8636363636363636,
+    "crop_acc": 0.9621212121212122,
+    "health_acc": 0.9696969696969697,
+    "missed_disease": 0.02666666666666667
+   },
+   "40%": {
+    "n": 88,
+    "disease_acc": 0.8977272727272727,
+    "crop_acc": 0.9772727272727273,
+    "health_acc": 1.0,
+    "missed_disease": 0.0
+   },
+   "aurc": 0.14715235575953414
+  },
+  "policies": {
+   "70%": {
+    "threshold": 0.09246382117271423,
+    "coverage": 1.0,
+    "acc_answered": 0.6863636363636364
+   },
+   "80%": {
+    "threshold": 0.32040247321128845,
+    "coverage": 0.759090909090909,
+    "acc_answered": 0.8023952095808383
+   },
+   "90%": {
+    "threshold": 0.597317636013031,
+    "coverage": 0.5045454545454545,
+    "acc_answered": 0.8918918918918919
+   }
+  }
+ }
+}
